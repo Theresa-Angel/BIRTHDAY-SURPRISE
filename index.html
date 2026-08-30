@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Daddy ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── MUSIC ── -->
+<div id="musicControl" class="music-control hidden">
+  <button id="musicBtn" onclick="toggleMusic()" title="Toggle Music">🔇</button>
+</div>
+<audio id="bgMusic" loop src="assets/music/the_mountain-happy-birthday-508020.mp3"></audio>
+
+<!-- ============================================================
+     SCREEN 1 — BOOT
+     ============================================================ -->
+<div id="bootScreen" class="screen active">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="boot-container">
+    <div class="boot-logo">
+      <div class="boot-logo-icon">❤️</div>
+      <h1 class="boot-title">THE MAN</h1>
+      <p class="boot-version">version ∞.0 — The World's Greatest Dad</p>
+    </div>
+    <div class="boot-log" id="bootLog"></div>
+    <div id="bootEnterPrompt" class="boot-enter-prompt hidden">
+      <p class="blink-text">Press <kbd>ENTER</kbd> or tap the button to begin ❤️</p>
+      <button class="btn-primary" onclick="goToLogin()">START YOUR BIRTHDAY EXPERIENCE ❤️</button>
+    </div>
+  </div>
+  <div class="scanline"></div>
+  <canvas id="bootParticles"></canvas>
+</div>
+
+<!-- ============================================================
+     SCREEN 2 — LOGIN
+     ============================================================ -->
+<div id="loginScreen" class="screen">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <div class="login-container">
+    <div class="login-card glass">
+      <div class="login-avatar">👨</div>
+      <h2 class="login-username">USER: DADDY ❤️</h2>
+      <p class="login-subtitle">Enter your special birthday PIN to unlock your experience</p>
+      <div class="pin-display" id="pinDisplay">
+        <span class="pin-dot" id="dot0"></span>
+        <span class="pin-dot" id="dot1"></span>
+        <span class="pin-dot" id="dot2"></span>
+        <span class="pin-dot" id="dot3"></span>
+      </div>
+      <div class="numpad">
+        <button class="num-btn" onclick="enterPin(1)">1</button>
+        <button class="num-btn" onclick="enterPin(2)">2</button>
+        <button class="num-btn" onclick="enterPin(3)">3</button>
+        <button class="num-btn" onclick="enterPin(4)">4</button>
+        <button class="num-btn" onclick="enterPin(5)">5</button>
+        <button class="num-btn" onclick="enterPin(6)">6</button>
+        <button class="num-btn" onclick="enterPin(7)">7</button>
+        <button class="num-btn" onclick="enterPin(8)">8</button>
+        <button class="num-btn" onclick="enterPin(9)">9</button>
+        <button class="num-btn num-clear" onclick="clearPin()">⌫</button>
+        <button class="num-btn" onclick="enterPin(0)">0</button>
+        <button class="num-btn num-enter" onclick="submitPin()">✓</button>
+      </div>
+      <p id="loginError" class="login-error hidden">Wrong PIN. Hint: Think of a special date! 💡</p>
+      <p class="login-hint">💡 Hint: Think of a special date...</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 3 — ACCESS GRANTED
+     ============================================================ -->
+<div id="accessGrantedScreen" class="screen">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="access-container">
+    <div class="access-icon">✅</div>
+    <h1 class="access-title">ACCESS GRANTED</h1>
+    <p class="access-sub">Welcome, Daddy ❤️</p>
+    <p class="access-sub2">Your birthday system is ready.</p>
+    <div class="access-loader"><div class="access-loader-bar"></div></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN 4 — DESKTOP
+     ============================================================ -->
+<div id="desktopScreen" class="screen">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <canvas id="desktopParticles"></canvas>
+
+  <!-- Taskbar -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <span class="taskbar-logo">❤️ THE MAN BEHIND ME</span>
+    </div>
+    <div class="taskbar-center" id="taskbarClock"></div>
+    <div class="taskbar-right">
+      <span>Battery: ∞%</span>
+      <span>❤️ LOVE: MAX</span>
+    </div>
+  </div>
+
+  <!-- Desktop welcome -->
+  <div class="desktop-welcome">
+    <h2 class="desktop-welcome-title">Happy Birthday, Daddy ❤️</h2>
+    <p class="desktop-welcome-sub">Click any icon below to begin your experience</p>
+    <div id="birthdayCountdown" class="birthday-countdown">Birthday countdown: loading...</div>
+    <div class="desktop-actions">
+     <button class="btn-primary" onclick="openCakeModal()">🎂 Birthday Cake</button>
+    </div>
+  </div>
+
+  <!-- Desktop Icons Grid -->
+  <div class="desktop-icons">
+    <div class="desktop-icon" onclick="openApp('letter')" style="--i:0">
+     <div class="icon-img">💌</div>
+     <span>My Letter</span>
+    </div>
+    <div class="desktop-icon" onclick="openApp('quiz')" style="--i:1">
+     <div class="icon-img">🎮</div>
+     <span>Dad Challenge</span>
+    </div>
+    <div class="desktop-icon" id="surpriseIcon" onclick="openApp('surprise')" style="--i:2">
+     <div class="icon-img">🎁</div>
+     <span>Final Surprise</span>
+     <div class="lock-badge" id="lockBadge">🔒</div>
+    </div>
+    <div class="desktop-icon" onclick="openCakeModal()" style="--i:3">
+     <div class="icon-img">🎂</div>
+     <span>Birthday Cake</span>
+    </div>
+  </div>
+
+  <p class="desktop-footer">Developer: Your Daughter</p>
+</div>
+
+<div id="cakeModal" class="cake-modal hidden">
+  <div class="cake-card glass">
+    <button class="app-close-btn cake-close-btn" onclick="closeCakeModal()">✕</button>
+    <h3 class="cake-title">Birthday Cake Time 🎂</h3>
+    <div class="cake-scene">
+     <div class="cake-wrap">
+       <div class="cake-confetti" id="cakeConfetti"></div>
+       <div class="cake-layer cake-base"></div>
+       <div class="cake-layer cake-middle"></div>
+       <div class="cake-layer cake-top"></div>
+       <div class="cake-icing icing-1"></div>
+       <div class="cake-icing icing-2"></div>
+       <div class="cake-icing icing-3"></div>
+       <div class="candle candle-1" data-index="0" onclick="blowCakeCandle(0)"><div class="flame"></div></div>
+       <div class="candle candle-2" data-index="1" onclick="blowCakeCandle(1)"><div class="flame"></div></div>
+       <div class="candle candle-3" data-index="2" onclick="blowCakeCandle(2)"><div class="flame"></div></div>
+       <div class="cake-plate"></div>
+     </div>
+     <div id="cakeMessage" class="cake-message">Make a wish, Dad...</div>
+     <div id="cakePersonalMessage" class="cake-personal-message hidden">Happy Birthday, Daddy! You are my greatest blessing, my hero, and the reason my heart feels so safe. I love you always ❤️</div>
+    </div>
+    <button class="btn-secondary" onclick="closeCakeModal()">Back to the desktop</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     APP WINDOWS
+     ============================================================ -->
+
+<!-- ── QUIZ ── -->
+<div id="appQuiz" class="app-window hidden">
+  <div class="app-titlebar">
+    <div class="app-titlebar-dots">
+      <span class="dot dot-red" onclick="closeApp('quiz')"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+    <span class="app-title">🎮 Dad Challenge.exe</span>
+    <button class="app-close-btn" onclick="closeApp('quiz')">✕</button>
+  </div>
+  <div class="app-body">
+    <div id="quizIntro" class="quiz-intro">
+      <div class="quiz-intro-icon">🎮</div>
+      <h2 class="section-title">Dad Challenge</h2>
+      <p class="section-sub">How well do you know your daughter?<br/>4 questions to find out!</p>
+      <button class="btn-primary" onclick="startQuiz()">START CHALLENGE →</button>
+    </div>
+    <div id="quizGame" class="quiz-game hidden">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar" id="quizProgressBar"></div>
+      </div>
+      <div class="quiz-meta">
+        <span id="quizQNum">Question 1/4</span>
+        <span id="quizScore">Score: 0</span>
+      </div>
+      <div class="quiz-question-box glass">
+        <p class="quiz-question" id="quizQuestion"></p>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback hidden" id="quizFeedback"></div>
+    </div>
+    <div id="quizResult" class="quiz-result hidden"></div>
+  </div>
+</div>
+
+<!-- ── LETTER ── -->
+<div id="appLetter" class="app-window hidden">
+  <div class="app-titlebar">
+    <div class="app-titlebar-dots">
+      <span class="dot dot-red" onclick="closeApp('letter')"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+    <span class="app-title">💌 A Message From Your Daughter</span>
+    <button class="app-close-btn" onclick="closeApp('letter')">✕</button>
+  </div>
+  <div class="app-body letter-body">
+    <div class="letter-header">
+      <div class="letter-icon">💌</div>
+      <h2 class="section-title">A Message From Your Daughter</h2>
+      <p class="letter-hint">(Click anywhere on the letter to reveal it fully)</p>
+    </div>
+    <div class="letter-paper glass" id="letterPaper" onclick="revealFullLetter()">
+      <p id="letterTyped" class="letter-typed"></p>
+      <div id="letterFull" class="letter-full hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FINAL SURPRISE ── -->
+<div id="appSurprise" class="app-window hidden">
+  <div class="app-titlebar">
+    <div class="app-titlebar-dots">
+      <span class="dot dot-red" onclick="closeApp('surprise')"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </div>
+    <span class="app-title">🎁 Final Surprise</span>
+    <button class="app-close-btn" onclick="closeApp('surprise')">✕</button>
+  </div>
+  <div class="app-body">
+
+    <!-- Locked -->
+    <div id="surpriseLocked" class="surprise-locked">
+      <div class="lock-icon">🔒</div>
+      <h2>FINAL SURPRISE</h2>
+      <p>Complete the Dad Challenge to unlock this file.</p>
+      <div class="surprise-prog-wrap">
+        <div class="surprise-prog-bar" id="surpriseProgBar"></div>
+      </div>
+      <p id="surpriseProgText" class="surprise-prog-text">Progress: 0%</p>
+      <button class="btn-primary" onclick="closeApp('surprise');openApp('quiz')">🎮 Go to Dad Challenge</button>
+    </div>
+
+    <!-- Unlocked -->
+    <div id="surpriseUnlocked" class="surprise-unlocked hidden">
+      <canvas id="confettiCanvas"></canvas>
+      <div class="surprise-inner">
+        <div class="surprise-badge">🎉 ACCESS GRANTED 🎉</div>
+        <p class="surprise-sub">You found the final surprise, Daddy ❤️</p>
+
+        <div id="surpriseVideoScreen" class="surprise-video-screen">
+          <div class="surprise-video-container">
+            <video id="surpriseVideo" class="surprise-video-player" controls playsinline>
+              <source src="assets/images/WhatsApp Video 2026-08-30 at 5.04.41 PM.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div id="surpriseContent" class="surprise-content hidden">
+          <div>
+            <div class="surprise-photo-wrap">
+              <img src="assets/images/dad1.jpeg" alt="Dad" onerror="this.style.display='none'" />
+            </div>
+
+            <div class="surprise-msg">
+              <div class="surprise-line1">To the best dad in the world</div>
+              <div class="surprise-line2">Happy Birthday, Daddy ❤️</div>
+            </div>
+
+            <div class="floating-hearts" id="floatingHearts"></div>
+
+            <div class="surprise-birthday">
+              <h1 class="birthday-title">Happy Birthday</h1>
+              <p class="birthday-sub">to the man who will always be my first hero,<br/>my biggest supporter, and my forever Daddy.</p>
+            </div>
+
+            <div class="surprise-love">I LOVE YOU, DADDY ❤️</div>
+            <button class="btn-primary" onclick="closeApp('surprise')">Close ❤️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
